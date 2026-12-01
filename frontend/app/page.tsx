@@ -21,6 +21,7 @@ import { SiteFooter } from "@/components/landing/SiteFooter";
 import { Wordmark } from "@/components/Logo";
 import { ComingSoonLanguages } from "@/components/ComingSoonLanguages";
 import { Mascot } from "@/components/Mascot";
+import { BackendWakeupScreen } from "@/components/BackendWakeupScreen";
 import { ButtonLink } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
@@ -36,7 +37,7 @@ const NAV = [
 ];
 
 export default function Home() {
-  return (
+  const page = (
     <div className="min-h-dvh overflow-x-clip bg-bg">
       {/* A. Navigation */}
       <header className="sticky top-0 z-40 border-b-2 border-line bg-bg/95 backdrop-blur supports-[backdrop-filter]:bg-bg/85">
@@ -219,6 +220,7 @@ export default function Home() {
       <SiteFooter />
     </div>
   );
+  return <BackendWakeupScreen>{page}</BackendWakeupScreen>;
 }
 
 /* ------------------------------------------------------------------ */
