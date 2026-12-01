@@ -1,0 +1,564 @@
+@import "tailwindcss";
+
+/* Class/attribute based dark mode: <html data-theme="dark"> */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ------------------------------------------------------------------ */
+/* Design tokens                                                       */
+/* ------------------------------------------------------------------ */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-soft: #f7f7f7;
+  --surface: #ffffff;
+  --border: #e5e5e5;
+  --border-strong: #d6d6d6;
+  --text: #4b4b4b;
+  --text-strong: #3c3c3c;
+  --muted: #afafaf;
+  --muted-strong: #777777;
+
+  --nav-active-bg: #ddf4ff;
+  --nav-active-border: #84d8ff;
+  --nav-active-text: #1899d6;
+  --hover: #f7f7f7;
+
+  --locked: #e5e5e5;
+  --locked-dark: #b7b7b7;
+  --locked-icon: #afafaf;
+
+  --select-bg: #ddf4ff;
+  --select-border: #84d8ff;
+  --select-text: #1899d6;
+
+  --correct-bg: #d7ffb8;
+  --correct-text: #58a700;
+  --wrong-bg: #ffdfe0;
+  --wrong-text: #ea2b2b;
+
+  --green: #58cc02;
+  --green-dark: #58a700;
+  --blue: #1cb0f6;
+  --blue-dark: #1899d6;
+  --red: #ff4b4b;
+  --red-dark: #ea2b2b;
+  --orange: #ff9600;
+  --orange-dark: #cc7900;
+  --yellow: #ffc800;
+  --yellow-dark: #e5a500;
+  --purple: #ce82ff;
+  --purple-dark: #a568cc;
+
+  --overlay: rgba(255, 255, 255, 0.85);
+  --shadow-pop: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #131f24;
+  --bg-soft: #202f36;
+  --surface: #131f24;
+  --border: #37464f;
+  --border-strong: #4b5a62;
+  --text: #f1f7fb;
+  --text-strong: #f1f7fb;
+  --muted: #52656d;
+  --muted-strong: #9fb0b8;
+
+  --nav-active-bg: #202f36;
+  --nav-active-border: #3f85a7;
+  --nav-active-text: #49c0f8;
+  --hover: #202f36;
+
+  --locked: #37464f;
+  --locked-dark: #2a3a42;
+  --locked-icon: #52656d;
+
+  --select-bg: #202f36;
+  --select-border: #3f85a7;
+  --select-text: #49c0f8;
+
+  --correct-bg: #202f36;
+  --correct-text: #79b933;
+  --wrong-bg: #202f36;
+  --wrong-text: #ee5555;
+
+  --overlay: rgba(19, 31, 36, 0.85);
+  --shadow-pop: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Sidebar collapses to icons below 1160px, like the reference */
+@theme {
+  --breakpoint-xl: 72.5rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-nunito), ui-rounded, "Segoe UI", system-ui, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-surface: var(--surface);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text);
+  --color-ink-strong: var(--text-strong);
+  --color-muted: var(--muted);
+  --color-muted-strong: var(--muted-strong);
+  --color-hover: var(--hover);
+  --color-locked: var(--locked);
+  --color-locked-dark: var(--locked-dark);
+  --color-locked-icon: var(--locked-icon);
+
+  --color-duo-green: var(--green);
+  --color-duo-green-dark: var(--green-dark);
+  --color-duo-blue: var(--blue);
+  --color-duo-blue-dark: var(--blue-dark);
+  --color-duo-red: var(--red);
+  --color-duo-red-dark: var(--red-dark);
+  --color-duo-orange: var(--orange);
+  --color-duo-orange-dark: var(--orange-dark);
+  --color-duo-yellow: var(--yellow);
+  --color-duo-yellow-dark: var(--yellow-dark);
+  --color-duo-purple: var(--purple);
+  --color-duo-purple-dark: var(--purple-dark);
+
+  --animate-bounce-soft: bounce-soft 1.6s ease-in-out infinite;
+  --animate-pop-in: pop-in 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+  --animate-fade-in: fade-in 0.25s ease-out;
+  --animate-slide-up: slide-up 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+  --animate-shake: shake 0.4s ease-in-out;
+  --animate-flicker: flicker 1.4s ease-in-out infinite;
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-node-pulse: node-pulse 2.2s ease-out infinite;
+  --animate-hero-float: hero-float 6s ease-in-out infinite;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+html {
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+
+::selection {
+  background: rgba(28, 176, 246, 0.3);
+}
+
+/* Thin scrollbars like the reference */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* ------------------------------------------------------------------ */
+/* Keyframes                                                           */
+/* ------------------------------------------------------------------ */
+@keyframes bounce-soft {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, -6px);
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.06) rotate(-2deg);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes confetti-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift, 0px), 105vh, 0) rotate(720deg);
+    opacity: 0.9;
+  }
+}
+@keyframes shine {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+@keyframes tile-pop {
+  0% {
+    transform: scale(0.8);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes match-flash-correct {
+  0%,
+  100% {
+    border-color: var(--border);
+  }
+  30% {
+    border-color: var(--green);
+    background: var(--correct-bg);
+  }
+}
+@keyframes match-flash-wrong {
+  0%,
+  100% {
+    border-color: var(--border);
+  }
+  30% {
+    border-color: var(--red);
+    background: var(--wrong-bg);
+  }
+}
+@keyframes node-pulse {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.65;
+  }
+  70%,
+  100% {
+    transform: scale(1.32);
+    opacity: 0;
+  }
+}
+.animate-node-pulse {
+  border: 4px solid var(--pulse, var(--green));
+}
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-12px) rotate(var(--r, 0deg));
+  }
+}
+@keyframes ring-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 200, 0, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 16px rgba(255, 200, 0, 0);
+  }
+}
+
+.animate-tile-pop {
+  animation: tile-pop 0.2s ease-out;
+}
+.animate-match-correct {
+  animation: match-flash-correct 0.6s ease-out;
+}
+.animate-match-wrong {
+  animation: match-flash-wrong 0.6s ease-out;
+}
+.confetti-piece {
+  position: absolute;
+  top: 0;
+  animation: confetti-fall linear forwards;
+}
+
+/* User turned animations off in settings */
+[data-motion="reduced"] *,
+[data-motion="reduced"] *::before,
+[data-motion="reduced"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+/* ------------------------------------------------------------------ */
+/* Leapy the frog (components/Mascot.tsx)                              */
+/* Transform-only animations on SVG parts.                             */
+/* ------------------------------------------------------------------ */
+.leapy .leapy-body {
+  transform-box: view-box;
+  transform-origin: 60px 112px;
+}
+.leapy .leapy-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.leapy .leapy-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: leapy-blink 5.5s ease-in-out infinite;
+  animation-delay: var(--leapy-blink-delay, 0s);
+}
+.leapy .leapy-arm-l,
+.leapy .leapy-arm-r {
+  transform-box: view-box;
+}
+.leapy .leapy-arm-l {
+  transform-origin: 26px 74px;
+}
+.leapy .leapy-arm-r {
+  transform-origin: 94px 74px;
+}
+
+.leapy-idle .leapy-body {
+  animation: leapy-bob 3s ease-in-out infinite;
+}
+.leapy-idle .leapy-shadow {
+  animation: leapy-shadow 3s ease-in-out infinite;
+}
+.leapy-sleep .leapy-body {
+  animation: leapy-breathe 3.6s ease-in-out infinite;
+}
+.leapy-sleep .leapy-zzz {
+  animation: leapy-zzz 3.6s ease-in-out infinite;
+}
+.leapy-wave .leapy-body {
+  animation: leapy-bob 3s ease-in-out infinite;
+}
+.leapy-wave .leapy-arm-raised {
+  animation: leapy-wave 0.45s ease-in-out 6 alternate;
+}
+.leapy-celebrate .leapy-body {
+  animation: leapy-jump 0.8s cubic-bezier(0.3, 0.7, 0.4, 1) 3;
+}
+.leapy-celebrate .leapy-shadow {
+  animation: leapy-jump-shadow 0.8s cubic-bezier(0.3, 0.7, 0.4, 1) 3;
+}
+.leapy-celebrate .leapy-arm-l {
+  animation: leapy-cheer-l 0.4s ease-in-out 6 alternate;
+}
+.leapy-celebrate .leapy-arm-r {
+  animation: leapy-cheer-r 0.4s ease-in-out 6 alternate;
+}
+.leapy-point .leapy-body {
+  animation: leapy-lean 2.4s ease-in-out infinite;
+}
+.leapy-point .leapy-arm-point {
+  animation: leapy-jab 0.8s ease-in-out infinite;
+}
+.leapy-hop .leapy-body {
+  animation: leapy-jump 0.6s cubic-bezier(0.3, 0.7, 0.4, 1) 1;
+}
+.leapy-hop .leapy-shadow {
+  animation: leapy-jump-shadow 0.6s cubic-bezier(0.3, 0.7, 0.4, 1) 1;
+}
+@media (hover: hover) {
+  .leapy-interactive:hover .leapy-body {
+    animation: leapy-wiggle 0.6s ease-in-out;
+  }
+}
+
+@keyframes leapy-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes leapy-bob {
+  0%,
+  100% {
+    transform: translateY(0) scale(1.015, 0.985);
+  }
+  50% {
+    transform: translateY(-4px) scale(0.99, 1.01);
+  }
+}
+@keyframes leapy-shadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scaleX(0.88);
+    opacity: 0.7;
+  }
+}
+@keyframes leapy-breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.02, 0.98);
+  }
+}
+@keyframes leapy-zzz {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 0.5;
+  }
+}
+@keyframes leapy-wave {
+  from {
+    transform: rotate(-14deg);
+  }
+  to {
+    transform: rotate(16deg);
+  }
+}
+@keyframes leapy-jump {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  15% {
+    transform: translateY(0) scale(1.08, 0.9);
+  }
+  45% {
+    transform: translateY(-16px) scale(0.95, 1.06);
+  }
+  75% {
+    transform: translateY(0) scale(1.06, 0.94);
+  }
+}
+@keyframes leapy-jump-shadow {
+  0%,
+  100%,
+  75% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  45% {
+    transform: scaleX(0.7);
+    opacity: 0.5;
+  }
+}
+@keyframes leapy-cheer-l {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(10deg);
+  }
+}
+@keyframes leapy-cheer-r {
+  from {
+    transform: rotate(8deg);
+  }
+  to {
+    transform: rotate(-10deg);
+  }
+}
+@keyframes leapy-lean {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes leapy-jab {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+}
+@keyframes leapy-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-6deg) translateY(-3px);
+  }
+  50% {
+    transform: rotate(5deg) translateY(-1px);
+  }
+  75% {
+    transform: rotate(-3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bounce-soft,
+  .animate-float,
+  .animate-flicker,
+  .animate-node-pulse,
+  .animate-hero-float,
+  .leapy *,
+  .leapy-interactive:hover * {
+    animation: none !important;
+  }
+}

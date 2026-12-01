@@ -1,0 +1,794 @@
+[
+  {
+    "id": "de",
+    "language": "German",
+    "ttsLang": "de-DE",
+    "learners": "18.7M learners",
+    "sounds": [
+      {
+        "symbol": "ä",
+        "example": "Käse",
+        "english": "cheese"
+      },
+      {
+        "symbol": "ö",
+        "example": "schön",
+        "english": "beautiful"
+      },
+      {
+        "symbol": "ü",
+        "example": "Tschüss",
+        "english": "bye"
+      },
+      {
+        "symbol": "ß",
+        "example": "heißen",
+        "english": "to be called"
+      },
+      {
+        "symbol": "ch",
+        "example": "Milch",
+        "english": "milk"
+      },
+      {
+        "symbol": "sch",
+        "example": "Schule",
+        "english": "school"
+      },
+      {
+        "symbol": "ei",
+        "example": "nein",
+        "english": "no"
+      },
+      {
+        "symbol": "ie",
+        "example": "Bier",
+        "english": "beer"
+      },
+      {
+        "symbol": "eu",
+        "example": "Freund",
+        "english": "friend"
+      },
+      {
+        "symbol": "w",
+        "example": "Wasser",
+        "english": "water"
+      },
+      {
+        "symbol": "z",
+        "example": "Zug",
+        "english": "train"
+      },
+      {
+        "symbol": "r",
+        "example": "Brot",
+        "english": "bread"
+      }
+    ],
+    "units": [
+      {
+        "section": 1,
+        "title": "Im Café: Order food and drinks",
+        "description": "Order food and drinks",
+        "color": "orange",
+        "vocab": [
+          {
+            "target": "Kaffee",
+            "english": "coffee",
+            "emoji": "☕"
+          },
+          {
+            "target": "Wasser",
+            "english": "water",
+            "emoji": "💧"
+          },
+          {
+            "target": "Milch",
+            "english": "milk",
+            "emoji": "🥛"
+          },
+          {
+            "target": "Brot",
+            "english": "bread",
+            "emoji": "🍞"
+          },
+          {
+            "target": "Tee",
+            "english": "tea",
+            "emoji": "🍵"
+          },
+          {
+            "target": "Saft",
+            "english": "juice",
+            "emoji": "🧃"
+          },
+          {
+            "target": "Apfel",
+            "english": "apple",
+            "emoji": "🍎"
+          },
+          {
+            "target": "Käse",
+            "english": "cheese",
+            "emoji": "🧀"
+          }
+        ],
+        "sentences": [
+          {
+            "target": "Einen Kaffee, bitte.",
+            "english": "A coffee, please.",
+            "altEnglish": [
+              "One coffee, please."
+            ]
+          },
+          {
+            "target": "Ich will Brot.",
+            "english": "I want bread.",
+            "altEnglish": [
+              "I want some bread."
+            ]
+          },
+          {
+            "target": "Sie trinkt Milch.",
+            "english": "She drinks milk.",
+            "altEnglish": [
+              "She is drinking milk."
+            ]
+          },
+          {
+            "target": "Der Käse ist gut.",
+            "english": "The cheese is good."
+          },
+          {
+            "target": "Ich esse einen Apfel.",
+            "english": "I eat an apple.",
+            "altEnglish": [
+              "I am eating an apple."
+            ]
+          },
+          {
+            "target": "Hast du Saft?",
+            "english": "Do you have juice?"
+          }
+        ],
+        "tips": [
+          {
+            "title": "Capital nouns",
+            "body": "Every German noun starts with a capital letter: der Kaffee, das Wasser, die Milch."
+          }
+        ],
+        "id": "de-u1",
+        "courseId": "de",
+        "number": 1,
+        "nodes": [
+          {
+            "id": "de-u1-n1",
+            "kind": "lesson",
+            "levels": 3,
+            "title": "Order food and drinks: Basics"
+          },
+          {
+            "id": "de-u1-n2",
+            "kind": "story",
+            "levels": 1,
+            "title": "Story: Read & respond"
+          },
+          {
+            "id": "de-u1-n3",
+            "kind": "lesson",
+            "levels": 3,
+            "title": "Order food and drinks: Phrases"
+          },
+          {
+            "id": "de-u1-n4",
+            "kind": "chest",
+            "levels": 1,
+            "title": "Treasure chest"
+          },
+          {
+            "id": "de-u1-n5",
+            "kind": "listen",
+            "levels": 2,
+            "title": "Listening practice"
+          },
+          {
+            "id": "de-u1-n6",
+            "kind": "lesson",
+            "levels": 2,
+            "title": "Order food and drinks: Sentences"
+          },
+          {
+            "id": "de-u1-n7",
+            "kind": "trophy",
+            "levels": 1,
+            "title": "Unit review"
+          }
+        ]
+      },
+      {
+        "section": 1,
+        "title": "Say hallo: Greet people",
+        "description": "Greet people and introduce yourself",
+        "color": "green",
+        "vocab": [
+          {
+            "target": "Hallo",
+            "english": "hello",
+            "emoji": "👋"
+          },
+          {
+            "target": "Tschüss",
+            "english": "bye",
+            "emoji": "🚪"
+          },
+          {
+            "target": "Danke",
+            "english": "thank you",
+            "emoji": "🙏"
+          },
+          {
+            "target": "Freund",
+            "english": "friend",
+            "emoji": "🤝"
+          },
+          {
+            "target": "ja",
+            "english": "yes",
+            "emoji": "✅"
+          },
+          {
+            "target": "nein",
+            "english": "no",
+            "emoji": "❌"
+          },
+          {
+            "target": "Nacht",
+            "english": "night",
+            "emoji": "🌙"
+          },
+          {
+            "target": "Morgen",
+            "english": "morning",
+            "emoji": "🌅"
+          }
+        ],
+        "sentences": [
+          {
+            "target": "Guten Morgen, Anna.",
+            "english": "Good morning, Anna."
+          },
+          {
+            "target": "Tschüss, mein Freund.",
+            "english": "Bye, my friend.",
+            "altEnglish": [
+              "Goodbye, my friend."
+            ]
+          },
+          {
+            "target": "Mir geht es gut, danke.",
+            "english": "I am well, thank you.",
+            "altEnglish": [
+              "I am fine, thank you."
+            ]
+          },
+          {
+            "target": "Ich heiße Lukas.",
+            "english": "My name is Lukas.",
+            "altEnglish": [
+              "I am called Lukas."
+            ]
+          },
+          {
+            "target": "Gute Nacht, Mama.",
+            "english": "Good night, mom.",
+            "altEnglish": [
+              "Good night, mum."
+            ]
+          }
+        ],
+        "tips": [
+          {
+            "title": "Du vs. Sie",
+            "body": "Use “du” with friends and “Sie” (always capitalized) in formal situations."
+          }
+        ],
+        "id": "de-u2",
+        "courseId": "de",
+        "number": 2,
+        "nodes": [
+          {
+            "id": "de-u2-n1",
+            "kind": "lesson",
+            "levels": 3,
+            "title": "Greet people: Basics"
+          },
+          {
+            "id": "de-u2-n2",
+            "kind": "story",
+            "levels": 1,
+            "title": "Story: Read & respond"
+          },
+          {
+            "id": "de-u2-n3",
+            "kind": "lesson",
+            "levels": 3,
+            "title": "Greet people: Phrases"
+          },
+          {
+            "id": "de-u2-n4",
+            "kind": "chest",
+            "levels": 1,
+            "title": "Treasure chest"
+          },
+          {
+            "id": "de-u2-n5",
+            "kind": "listen",
+            "levels": 2,
+            "title": "Listening practice"
+          },
+          {
+            "id": "de-u2-n6",
+            "kind": "lesson",
+            "levels": 2,
+            "title": "Greet people: Sentences"
+          },
+          {
+            "id": "de-u2-n7",
+            "kind": "trophy",
+            "levels": 1,
+            "title": "Unit review"
+          }
+        ]
+      },
+      {
+        "section": 1,
+        "title": "Familie: Talk about family",
+        "description": "Talk about your family",
+        "color": "teal",
+        "vocab": [
+          {
+            "target": "Mutter",
+            "english": "mother",
+            "emoji": "👩"
+          },
+          {
+            "target": "Vater",
+            "english": "father",
+            "emoji": "👨"
+          },
+          {
+            "target": "Bruder",
+            "english": "brother",
+            "emoji": "👦"
+          },
+          {
+            "target": "Schwester",
+            "english": "sister",
+            "emoji": "👧"
+          },
+          {
+            "target": "Kind",
+            "english": "child",
+            "emoji": "🧒"
+          },
+          {
+            "target": "Oma",
+            "english": "grandma",
+            "emoji": "👵"
+          },
+          {
+            "target": "Opa",
+            "english": "grandpa",
+            "emoji": "👴"
+          },
+          {
+            "target": "Hund",
+            "english": "dog",
+            "emoji": "🐕"
+          }
+        ],
+        "sentences": [
+          {
+            "target": "Das ist meine Mutter.",
+            "english": "This is my mother.",
+            "altEnglish": [
+              "That is my mother.",
+              "This is my mom.",
+              "This is my mum."
+            ]
+          },
+          {
+            "target": "Mein Vater ist Lehrer.",
+            "english": "My father is a teacher.",
+            "altEnglish": [
+              "My dad is a teacher."
+            ]
+          },
+          {
+            "target": "Ich habe einen Bruder.",
+            "english": "I have a brother.",
+            "altEnglish": [
+              "I have got a brother."
+            ]
+          },
+          {
+            "target": "Meine Schwester heißt Lena.",
+            "english": "My sister is called Lena.",
+            "altEnglish": [
+              "My sister's name is Lena."
+            ]
+          },
+          {
+            "target": "Wir haben einen Hund.",
+            "english": "We have a dog.",
+            "altEnglish": [
+              "We have got a dog."
+            ]
+          },
+          {
+            "target": "Die Oma trinkt Tee.",
+            "english": "Grandma drinks tea.",
+            "altEnglish": [
+              "Grandma is drinking tea.",
+              "The grandma drinks tea."
+            ]
+          }
+        ],
+        "tips": [
+          {
+            "title": "Mein or meine?",
+            "body": "Possessives follow the noun's gender: mein Vater, mein Bruder (masculine) but meine Mutter, meine Schwester (feminine)."
+          },
+          {
+            "title": "Einen after haben",
+            "body": "After “haben”, masculine nouns take the accusative: der Bruder → Ich habe einen Bruder."
+          }
+        ],
+        "id": "de-u3",
+        "courseId": "de",
+        "number": 3,
+        "nodes": [
+          {
+            "id": "de-u3-n1",
+            "kind": "lesson",
+            "levels": 3,
+            "title": "Talk about family: Basics"
+          },
+          {
+            "id": "de-u3-n2",
+            "kind": "story",
+            "levels": 1,
+            "title": "Story: Read & respond"
+          },
+          {
+            "id": "de-u3-n3",
+            "kind": "lesson",
+            "levels": 3,
+            "title": "Talk about family: Phrases"
+          },
+          {
+            "id": "de-u3-n4",
+            "kind": "chest",
+            "levels": 1,
+            "title": "Treasure chest"
+          },
+          {
+            "id": "de-u3-n5",
+            "kind": "listen",
+            "levels": 2,
+            "title": "Listening practice"
+          },
+          {
+            "id": "de-u3-n6",
+            "kind": "lesson",
+            "levels": 2,
+            "title": "Talk about family: Sentences"
+          },
+          {
+            "id": "de-u3-n7",
+            "kind": "trophy",
+            "levels": 1,
+            "title": "Unit review"
+          }
+        ]
+      },
+      {
+        "section": 2,
+        "title": "Unterwegs: Get around town",
+        "description": "Ask for directions and travel",
+        "color": "blue",
+        "vocab": [
+          {
+            "target": "Bahnhof",
+            "english": "train station",
+            "emoji": "🚉"
+          },
+          {
+            "target": "Zug",
+            "english": "train",
+            "emoji": "🚆"
+          },
+          {
+            "target": "Bus",
+            "english": "bus",
+            "emoji": "🚌"
+          },
+          {
+            "target": "Straße",
+            "english": "street",
+            "emoji": "🛣️"
+          },
+          {
+            "target": "links",
+            "english": "left",
+            "emoji": "⬅️"
+          },
+          {
+            "target": "rechts",
+            "english": "right",
+            "emoji": "➡️"
+          },
+          {
+            "target": "Hotel",
+            "english": "hotel",
+            "emoji": "🏨"
+          },
+          {
+            "target": "Fahrkarte",
+            "english": "ticket",
+            "emoji": "🎫"
+          }
+        ],
+        "sentences": [
+          {
+            "target": "Wo ist der Bahnhof?",
+            "english": "Where is the train station?",
+            "altEnglish": [
+              "Where's the train station?",
+              "Where is the station?"
+            ]
+          },
+          {
+            "target": "Der Zug kommt um acht.",
+            "english": "The train comes at eight.",
+            "altEnglish": [
+              "The train arrives at eight.",
+              "The train is coming at eight."
+            ]
+          },
+          {
+            "target": "Gehen Sie nach links.",
+            "english": "Go left.",
+            "altEnglish": [
+              "Go to the left.",
+              "Turn left."
+            ]
+          },
+          {
+            "target": "Das Hotel ist rechts.",
+            "english": "The hotel is on the right.",
+            "altEnglish": [
+              "The hotel is to the right."
+            ]
+          },
+          {
+            "target": "Eine Fahrkarte, bitte.",
+            "english": "A ticket, please.",
+            "altEnglish": [
+              "One ticket, please."
+            ]
+          },
+          {
+            "target": "Ich nehme den Bus.",
+            "english": "I take the bus.",
+            "altEnglish": [
+              "I am taking the bus.",
+              "I'll take the bus."
+            ]
+          }
+        ],
+        "tips": [
+          {
+            "title": "Verb second",
+            "body": "In questions with a question word, the verb comes second: Wo ist das Hotel?"
+          },
+          {
+            "title": "Der becomes den",
+            "body": "Masculine nouns used as the object change der → den: Ich nehme den Bus."
+          }
+        ],
+        "id": "de-u4",
+        "courseId": "de",
+        "number": 1,
+        "nodes": [
+          {
+            "id": "de-u4-n1",
+            "kind": "lesson",
+            "levels": 3,
+            "title": "Get around town: Basics"
+          },
+          {
+            "id": "de-u4-n2",
+            "kind": "story",
+            "levels": 1,
+            "title": "Story: Read & respond"
+          },
+          {
+            "id": "de-u4-n3",
+            "kind": "lesson",
+            "levels": 3,
+            "title": "Get around town: Phrases"
+          },
+          {
+            "id": "de-u4-n4",
+            "kind": "chest",
+            "levels": 1,
+            "title": "Treasure chest"
+          },
+          {
+            "id": "de-u4-n5",
+            "kind": "listen",
+            "levels": 2,
+            "title": "Listening practice"
+          },
+          {
+            "id": "de-u4-n6",
+            "kind": "lesson",
+            "levels": 2,
+            "title": "Get around town: Sentences"
+          },
+          {
+            "id": "de-u4-n7",
+            "kind": "trophy",
+            "levels": 1,
+            "title": "Unit review"
+          }
+        ]
+      },
+      {
+        "section": 2,
+        "title": "Das Wetter: Describe the weather",
+        "description": "Talk about the weather",
+        "color": "purple",
+        "vocab": [
+          {
+            "target": "Sonne",
+            "english": "sun",
+            "emoji": "☀️"
+          },
+          {
+            "target": "Regen",
+            "english": "rain",
+            "emoji": "🌧️"
+          },
+          {
+            "target": "Schnee",
+            "english": "snow",
+            "emoji": "❄️"
+          },
+          {
+            "target": "Wind",
+            "english": "wind",
+            "emoji": "💨"
+          },
+          {
+            "target": "heiß",
+            "english": "hot",
+            "emoji": "🔥"
+          },
+          {
+            "target": "kalt",
+            "english": "cold",
+            "emoji": "🥶"
+          },
+          {
+            "target": "Wolke",
+            "english": "cloud",
+            "emoji": "☁️"
+          },
+          {
+            "target": "Sommer",
+            "english": "summer",
+            "emoji": "🏖️"
+          }
+        ],
+        "sentences": [
+          {
+            "target": "Es ist heute kalt.",
+            "english": "It is cold today.",
+            "altEnglish": [
+              "It's cold today.",
+              "Today it is cold."
+            ]
+          },
+          {
+            "target": "Die Sonne scheint.",
+            "english": "The sun is shining.",
+            "altEnglish": [
+              "The sun shines."
+            ]
+          },
+          {
+            "target": "Es regnet viel.",
+            "english": "It rains a lot.",
+            "altEnglish": [
+              "It is raining a lot.",
+              "It's raining a lot."
+            ]
+          },
+          {
+            "target": "Im Sommer ist es heiß.",
+            "english": "In summer it is hot.",
+            "altEnglish": [
+              "It is hot in summer.",
+              "In the summer it is hot.",
+              "It's hot in summer."
+            ]
+          },
+          {
+            "target": "Ich mag Schnee.",
+            "english": "I like snow."
+          }
+        ],
+        "tips": [
+          {
+            "title": "Es for weather",
+            "body": "German uses “es” for the weather, just like English uses “it”: Es regnet. Es ist kalt."
+          },
+          {
+            "title": "Inversion",
+            "body": "When a sentence starts with something other than the subject, the verb still comes second: Im Sommer ist es heiß."
+          }
+        ],
+        "id": "de-u5",
+        "courseId": "de",
+        "number": 2,
+        "nodes": [
+          {
+            "id": "de-u5-n1",
+            "kind": "lesson",
+            "levels": 3,
+            "title": "Describe the weather: Basics"
+          },
+          {
+            "id": "de-u5-n2",
+            "kind": "story",
+            "levels": 1,
+            "title": "Story: Read & respond"
+          },
+          {
+            "id": "de-u5-n3",
+            "kind": "lesson",
+            "levels": 3,
+            "title": "Describe the weather: Phrases"
+          },
+          {
+            "id": "de-u5-n4",
+            "kind": "chest",
+            "levels": 1,
+            "title": "Treasure chest"
+          },
+          {
+            "id": "de-u5-n5",
+            "kind": "listen",
+            "levels": 2,
+            "title": "Listening practice"
+          },
+          {
+            "id": "de-u5-n6",
+            "kind": "lesson",
+            "levels": 2,
+            "title": "Describe the weather: Sentences"
+          },
+          {
+            "id": "de-u5-n7",
+            "kind": "trophy",
+            "levels": 1,
+            "title": "Unit review"
+          }
+        ]
+      }
+    ]
+  }
+]
