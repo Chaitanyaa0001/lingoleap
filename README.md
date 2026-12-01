@@ -12,31 +12,53 @@ English is the interface language: instructions, hints, translations and grammar
 
 > **Demo mode:** there is no login. Every request acts as one built-in demo learner, marked as a demo account in the API and the UI. The other league members and friends are seeded, **simulated** demo accounts and are labeled "demo".
 
-## Quick start
+> 📘 For a walkthrough of every backend and frontend file and how they connect, see **[REPORT.md](REPORT.md)**.
+
+## Fast setup (about 3 minutes)
+
+**You need:** Python 3.12 and Node.js 20 or newer. [`uv`](https://docs.astral.sh/uv/) is optional but makes the install much faster. No database server is needed: SQLite creates `backend/lingoleap.db` by itself.
+
+**Terminal 1: backend** → http://localhost:8000 (API docs at `/docs`)
 
 ```bash
-# 1. Backend  (http://localhost:8000, Swagger at /docs)
 cd backend
-uv venv --python 3.12 .venv            # or: python3.12 -m venv .venv
-uv pip install -r requirements.txt --python .venv/bin/python
-cp .env.example .env                   # optional
-.venv/bin/python -m app.voice_setup     # optional: free local voice models (~205 MB)
-.venv/bin/uvicorn app.main:app --reload --port 8000
+python3.12 -m venv .venv                          # or: uv venv --python 3.12 .venv
+.venv/bin/pip install -r requirements.txt         # or: uv pip install -r requirements.txt --python .venv/bin/python
+.venv/bin/python -m uvicorn app.main:app --reload --port 8000
+```
 
-# 2. Frontend  (http://localhost:3000 = landing page, /learn = app)
+**Terminal 2: frontend** → http://localhost:3000
+
+```bash
 cd frontend
 npm install
-cp .env.example .env.local             # NEXT_PUBLIC_API_URL=http://localhost:8000
 npm run dev
 ```
 
-On startup the backend runs the Alembic migrations and an **idempotent seed** (course content plus the demo learner). Running it again never duplicates rows or resets progress. To do it by hand:
+Open **http://localhost:3000** for the landing page, then click **Start learning**, or go straight to **http://localhost:3000/learn**.
 
-```bash
-cd backend
-.venv/bin/alembic upgrade head
-.venv/bin/python -m app.database.seed
-```
+That's all. On first start the backend creates the database tables, loads the German course and creates a demo learner with some progress. Restarting never duplicates data or resets your progress.
+
+**Windows:** use `.venv\Scripts\python` instead of `.venv/bin/python` (and `.venv\Scripts\pip` instead of `.venv/bin/pip`).
+
+### Optional
+
+| What | Command |
+| --- | --- |
+| Free local voice models: German voice + speech recognition, ~205 MB | `cd backend && .venv/bin/python -m app.voice_setup` |
+| Backend settings | `cp backend/.env.example backend/.env` (database path, CORS origins, Whisper model) |
+| Backend URL for the frontend (default `http://localhost:8000`) | `cp frontend/.env.example frontend/.env.local` |
+| Run the migrations and seed by hand | `cd backend && .venv/bin/python -m alembic upgrade head && .venv/bin/python -m app.database.seed` |
+| Start over with fresh demo data | Stop the backend, delete `backend/lingoleap.db*`, then start it again |
+
+### If something goes wrong
+
+| Symptom | Fix |
+| --- | --- |
+| The app says **"Can't reach the LingoLeap server"** | The backend isn't running, or isn't on port 8000. Check http://localhost:8000/health |
+| `Address already in use` | Another process uses the port: `fuser -k 8000/tcp` (or `lsof -i :8000` and kill it) |
+| `bad interpreter` / `No such file` when running `.venv/bin/...` | The virtualenv was created in another folder. Run `rm -rf .venv` and repeat the backend steps |
+| No sound in speaking/listening exercises | Run the optional voice setup (Brave and Linux browsers have no built-in voices) |
 
 ## Tests
 

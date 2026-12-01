@@ -26,3 +26,6 @@ next-env.d.ts
 # Voice models + audio cache (download with: python -m app.voice_setup)
 backend/voice_models/
 backend/.voice_cache/
+
+# Logs
+*.log
