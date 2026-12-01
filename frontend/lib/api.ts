@@ -109,7 +109,7 @@ export const api = {
     return request<{ transcript: string }>("POST", "/voice/transcribe", form, 60_000);
   },
   pronunciation: (expected: string, transcript: string) =>
-    request<{ correct: boolean; score: number | null; note: string | null; transcript: string; expected: string }>(
+    request<{ correct: boolean; score: number | null; notex: string | null; transcript: string; expected: string }>(
       "POST",
       "/voice/pronunciation",
       { expected, transcript },

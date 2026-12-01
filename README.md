@@ -7,7 +7,7 @@ LingoLeap is a Duolingo-style web app for **English speakers learning German**. 
 | | |
 | --- | --- |
 | 🌐 **Live demo** | _add your deployed URL here_ |
-| 📦 **Repository** | _add your GitHub URL here_ |
+| 📦 **Repository** | https://github.com/Chaitanyaa0001/lingoleap |
 | 📘 **Technical report** | [REPORT.md](REPORT.md): a file-by-file walkthrough of the backend, the frontend and how they connect |
 
 > **Demo mode:** there is no login. Every request acts as one built-in learner who already has some progress. The other league members and friends are seeded, simulated accounts labelled "demo".
