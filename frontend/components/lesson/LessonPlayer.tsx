@@ -182,6 +182,16 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
     }
   }, [session]);
 
+  const restart = useCallback(() => {
+    setHistory([]);
+    setCombo(0);
+    setAnswer(null);
+    setResult(null);
+    setDeadline(null);
+    setPhase("loading");
+    setStartKey((k) => k + 1);
+  }, []);
+
   const check = useCallback(
     async (forced?: Answer | null, action: "answer" | "skip" | "unavailable" = "answer") => {
       if (!session || !current || phase !== "answering" || busy) return;
@@ -219,12 +229,16 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
       } catch (e) {
         if (e instanceof ApiError && e.code === "OUT_OF_HEARTS") setPhase("failed");
         else if (e instanceof ApiError && e.code === "TIME_UP") setPhase("timeup");
-        else toast(errorMessage(e), "error");
+        else if (e instanceof ApiError && e.code === "LESSON_NOT_ACTIVE") {
+          // The session was replaced (e.g. the lesson was opened in another tab): start fresh.
+          toast("This lesson was restarted because it was opened again.");
+          restart();
+        } else toast(errorMessage(e), "error");
       } finally {
         setBusy(false);
       }
     },
-    [answer, busy, current, finish, phase, session],
+    [answer, busy, current, finish, phase, restart, session],
   );
 
   const next = useCallback(() => {
@@ -313,15 +327,7 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
       <TimeUpScreen
         solved={solved}
         total={total}
-        onRetry={() => {
-          setHistory([]);
-          setCombo(0);
-          setAnswer(null);
-          setResult(null);
-          setDeadline(null);
-          setPhase("loading");
-          setStartKey((k) => k + 1);
-        }}
+        onRetry={restart}
         onQuit={leave}
       />
     );

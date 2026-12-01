@@ -200,3 +200,25 @@ def test_answer_checker_tolerance():
     speech = exercise_service.check_speech
     assert speech("der kase ist gut", "Der Käse ist gut.").correct
     assert not speech("hallo", "Der Käse ist gut.").correct
+
+
+def test_duplicate_start_reuses_the_fresh_session(client):
+    """React dev mode starts a lesson twice; both calls must get the same live session."""
+    from datetime import timedelta
+
+    from app.core import clock
+    from tests.conftest import T0
+
+    a = client.post("/lessons/start", json={"lessonId": "de-u1-n3"}).json()["attemptId"]
+    b = client.post("/lessons/start", json={"lessonId": "de-u1-n3"}).json()["attemptId"]
+    assert a == b and full_attempt(a).status == "active"
+    assert answer(client, a).status_code == 200
+    # Once the learner has answered, starting again is a real restart.
+    c = client.post("/lessons/start", json={"lessonId": "de-u1-n3"}).json()["attemptId"]
+    assert c != a and full_attempt(a).status == "abandoned"
+    # A different lesson, or a start after the window, is always new.
+    d = client.post("/lessons/start", json={"lessonId": "practice"}).json()["attemptId"]
+    assert d != c
+    clock.set_now(T0 + timedelta(seconds=11))
+    e = client.post("/lessons/start", json={"lessonId": "practice"}).json()["attemptId"]
+    assert e != d

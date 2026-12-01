@@ -11,7 +11,7 @@ from __future__ import annotations
 import secrets
 import uuid
 
-from sqlalchemy import update
+from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from app.core import clock
@@ -37,6 +37,9 @@ from app.services import (
     progress_service,
     streak_service,
 )
+
+# Repeated starts of the same lesson within this window reuse the session.
+DUPLICATE_START_WINDOW_MS = 10_000
 
 LESSON_TITLES = {"practice": "Practice", "pronunciation": "Pronunciation practice", "challenge": "Timed challenge"}
 
@@ -128,6 +131,23 @@ def start(db: Session, user: User, lesson_id: str, speaking: bool) -> tuple[Less
 
     if not is_practice and user.hearts <= 0:
         raise conflict("OUT_OF_HEARTS", "You ran out of hearts")
+
+    # A duplicate "start" (React runs effects twice in development, a double
+    # click, a retried request) returns the session that was just created
+    # instead of replacing it, so the browser never holds an abandoned one.
+    recent = db.scalar(
+        select(LessonAttempt)
+        .where(
+            LessonAttempt.user_id == user.id,
+            LessonAttempt.status == "active",
+            LessonAttempt.lesson_id == lesson_id,
+            LessonAttempt.answers == 0,
+            LessonAttempt.started_at >= now - DUPLICATE_START_WINDOW_MS,
+        )
+        .order_by(LessonAttempt.started_at.desc())
+    )
+    if recent:
+        return recent, course
 
     # Only one live session per learner.
     db.execute(

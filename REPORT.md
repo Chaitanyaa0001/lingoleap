@@ -370,6 +370,7 @@ Hearts are never decremented by the browser. A wrong answer triggers a condition
 | Cheating on rewards | XP, gems and hearts are computed only in services. `extra="forbid"` rejects unknown fields like `xp`. |
 | Double clicks / retries | Lesson completion is atomic (`UPDATE … WHERE status='active'`) and stores the reward. Purchases take an idempotency `requestId`. Chest and quest claims are protected by primary keys. The client also deduplicates in-flight calls. |
 | Races (two tabs) | Every transaction starts with `BEGIN IMMEDIATE`, so writes for a learner run one at a time. Gem and heart changes use conditional updates (`gems >= price`, `hearts > 0`), so they can't go negative. |
+| Duplicate lesson starts | React runs page effects twice in development, so a lesson is started twice. A second start of the same lesson within 10 s, before any answer, returns the same session instead of replacing it. Without this, the page could keep a cancelled session and every answer would fail with `409 LESSON_NOT_ACTIVE`. If an answer still hits an inactive session (e.g. the lesson was opened in another tab), the player restarts the lesson. |
 | Timed challenge | The deadline is checked on the server (`started_at + 90 s + 3 s grace`) for both answers and completion. The browser's countdown is only for display. |
 | Error leakage | Unhandled exceptions are logged on the server and return a generic `INTERNAL_ERROR`. |
 | Input validation | Pydantic validates types and lengths. Voice uploads are capped at 3 MB and text-to-speech text at 200 characters. |
