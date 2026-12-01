@@ -14,9 +14,10 @@ out/
 *.tsbuildinfo
 next-env.d.ts
 
-# Env
+# Env (only the .env.example templates are committed)
 .env
-.env.local
+.env.*
+!.env.example
 
 # OS / editor
 .DS_Store

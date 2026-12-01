@@ -544,7 +544,7 @@ The limits are kept in memory for each running server process, which suits a sin
 
 ```bash
 cd backend && .venv/bin/python -m pytest -q                       # 86 tests
-cd frontend && npx tsc --noEmit && npm run lint && npm run build   # types, lint, production build
+cd frontend && npm run typecheck && npm run lint && npm run build  # types, lint, production build
 ```
 
 - **Backend (86 tests):**
