@@ -3,6 +3,8 @@ import shutil
 from datetime import datetime, timezone
 
 os.environ["LINGOLEAP_AUTO_MIGRATE"] = "false"
+# The suite fires hundreds of requests from one client: the API-wide limit is tested separately.
+os.environ["LINGOLEAP_RATE_LIMIT_PER_MINUTE"] = "0"
 
 import pytest
 from fastapi.testclient import TestClient

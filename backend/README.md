@@ -16,7 +16,7 @@ Swagger UI: http://localhost:8000/docs
 ```
 app/
   main.py               app factory, CORS, startup migrate + seed
-  core/                 config (env), constants (game rules), clock (time + timezones), exceptions
+  core/                 config (env), constants (game rules), clock (time + timezones), exceptions, limits (rate/size/concurrency)
   database/             engine (SQLite, BEGIN IMMEDIATE), Base, idempotent seed + seed_data/courses.json
   models/               SQLAlchemy tables
   schemas/              Pydantic request/response models (camelCase JSON)
@@ -46,6 +46,11 @@ tests/                  pytest + TestClient
 | `AUTO_MIGRATE` | `true` |
 | `LOG_LEVEL` | `INFO` |
 | `WHISPER_MODEL` | `base` (`""` disables server speech recognition) |
+| `RATE_LIMIT_PER_MINUTE` | `300` per client IP, whole API (`0` = off) |
+| `STT_PER_MINUTE` / `TTS_PER_MINUTE` | `20` / `60` per client IP (TTS counts only uncached audio) |
+| `STT_CONCURRENCY` / `TTS_CONCURRENCY` | `1` / `2` jobs at once; others wait `VOICE_QUEUE_WAIT_SECONDS` (`15`), then 503 |
+| `MAX_BODY_KB` / `MAX_UPLOAD_KB` | `64` / `3136` |
+| `TTS_CACHE_MAX_MB` | `200` (least recently used files deleted first) |
 
 ## Data integrity
 

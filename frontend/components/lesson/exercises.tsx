@@ -503,7 +503,7 @@ export function SpeakExercise({ exercise, value, onChange, disabled, ttsLang }: 
     if (disabled) abort();
   }, [disabled, abort]);
 
-  const fallback = !rec.supported || rec.error === "denied" || rec.error === "no-mic" || rec.error === "unsupported" || rec.error === "network";
+  const fallback = !rec.supported || rec.error === "denied" || rec.error === "no-mic" || rec.error === "unsupported" || rec.error === "network" || rec.error === "busy";
   const speechText = rec.interim || transcript;
 
   return (

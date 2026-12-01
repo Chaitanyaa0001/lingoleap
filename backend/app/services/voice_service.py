@@ -18,6 +18,7 @@ from __future__ import annotations
 import hashlib
 import io
 import logging
+import os
 import shutil
 import subprocess
 import tempfile
@@ -113,20 +114,67 @@ def _espeak_wav(text: str, lang: str, slow: bool) -> bytes:
         return Path(out.name).read_bytes()
 
 
-def synthesize(text: str, tag: str, slow: bool = False) -> bytes:
-    """WAV audio for `text` in the given language. Cached on disk."""
+def _cache_path(text: str, tag: str, slow: bool) -> tuple[Path, str, str, str]:
     text = text.strip()[:MAX_TTS_CHARS]
     lang = lang_code(tag)
     engine = tts_engine(lang)
     if not text or not engine:
         raise VoiceUnavailable(f"No text-to-speech engine for '{tag}'")
     key = hashlib.sha1(f"{engine}|{lang}|{slow}|{text}".encode()).hexdigest()
-    cached = CACHE_DIR / f"{key}.wav"
-    if cached.exists():
-        return cached.read_bytes()
+    return CACHE_DIR / f"{key}.wav", text, lang, engine
+
+
+def cached_audio(text: str, tag: str, slow: bool = False) -> bytes | None:
+    """Cached WAV, or None if it must be generated. Reading marks it as recently used."""
+    path, *_ = _cache_path(text, tag, slow)
+    try:
+        audio = path.read_bytes()
+    except FileNotFoundError:
+        return None
+    try:
+        os.utime(path)  # LRU: keep frequently played sentences
+    except OSError:
+        pass
+    return audio
+
+
+_cache_lock = threading.Lock()
+
+
+def _enforce_cache_limit() -> None:
+    """Delete the least recently used files when the cache is over its size limit."""
+    limit = get_settings().tts_cache_max_mb * 1024 * 1024
+    with _cache_lock:
+        files = []
+        for f in CACHE_DIR.glob("*.wav"):
+            try:
+                st = f.stat()
+            except FileNotFoundError:
+                continue
+            files.append((st.st_mtime, st.st_size, f))
+        total = sum(size for _, size, _ in files)
+        if total <= limit:
+            return
+        for _, size, f in sorted(files):  # oldest first
+            f.unlink(missing_ok=True)
+            total -= size
+            if total <= limit * 0.9:  # leave headroom so we don't prune on every write
+                break
+
+
+def synthesize(text: str, tag: str, slow: bool = False) -> bytes:
+    """WAV audio for `text` in the given language. Cached on disk (size-capped, LRU)."""
+    path, text, lang, engine = _cache_path(text, tag, slow)
+    try:
+        return path.read_bytes()
+    except FileNotFoundError:
+        pass
     audio = _piper_wav(text, lang, slow) if engine == "piper" else _espeak_wav(text, lang, slow)
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    cached.write_bytes(audio)
+    tmp = path.with_suffix(f".{threading.get_ident()}.tmp")
+    tmp.write_bytes(audio)
+    tmp.replace(path)  # atomic: a concurrent reader never sees a half-written file
+    _enforce_cache_limit()
     return audio
 
 

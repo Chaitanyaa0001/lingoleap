@@ -374,6 +374,9 @@ Hearts are never decremented by the browser. A wrong answer triggers a condition
 | Timed challenge | The deadline is checked on the server (`started_at + 90 s + 3 s grace`) for both answers and completion. The browser's countdown is only for display. |
 | Error leakage | Unhandled exceptions are logged on the server and return a generic `INTERNAL_ERROR`. |
 | Input validation | Pydantic validates types and lengths. Voice uploads are capped at 3 MB and text-to-speech text at 200 characters. |
+| Overload / abuse (`core/limits.py`) | **Rate limits:** 300 requests/min per visitor for the API, 20 recordings/min and 60 new speech clips/min per visitor (`429 RATE_LIMITED`). **Size limits:** oversized requests are cut off while still uploading (`413`). **Concurrency:** one Whisper and two Piper jobs at a time, others wait up to 15 s then get `503 …_BUSY`. **Disk:** the speech cache is capped at 200 MB and deletes the least recently used files. |
+| Frontend crashes | `app/error.tsx` and `app/global-error.tsx` show a "Something went wrong · Try again" screen instead of a blank page. Voice "busy" errors show a retry message plus the typing fallback. |
+| Voice privacy | Recordings are written to a temporary file only while Whisper reads them, then deleted; nothing is logged or stored. With server recognition no audio leaves your server. If the server has no Whisper model, Chrome's built-in recognition is used, and Chrome sends audio to Google. |
 
 ---
 

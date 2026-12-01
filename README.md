@@ -363,12 +363,26 @@ The two apps deploy separately. Production settings come from environment variab
 | Setting | Value |
 | --- | --- |
 | Build command | `pip install -r requirements.txt` (add `&& python -m app.voice_setup` for server voices) |
-| Start command | `uvicorn app.main:app --host 0.0.0.0 --port $PORT` (migrations and the seed run on startup) |
+| Start command | `uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'` (migrations and the seed run on startup). The proxy flags make rate limits apply per visitor instead of to the host's proxy |
 | `LINGOLEAP_DATABASE_URL` | `sqlite:////data/lingoleap.db` on a **persistent disk/volume**, otherwise progress resets on every deploy |
 | `LINGOLEAP_CORS_ORIGINS` | Your frontend URL, e.g. `https://lingoleap.vercel.app` |
 | `LINGOLEAP_WHISPER_MODEL` | `base`, or `""` on small instances (speech recognition then uses the browser's engine) |
 
 **Frontend** (Vercel). Set the root directory to `frontend`, use the default Next.js settings, and set `NEXT_PUBLIC_API_URL` to the backend URL. The variable is read at build time, so redeploy after changing it.
+
+**Protection for public traffic** (all adjustable with environment variables, see `backend/.env.example`):
+
+| Protection | Default |
+| --- | --- |
+| API rate limit per visitor (IP) | 300 requests/min → `429 RATE_LIMITED` with `Retry-After` |
+| Speech recognition per visitor | 20 recordings/min |
+| Newly generated speech audio per visitor | 60/min (replaying cached audio is free) |
+| Heavy voice jobs at the same time | 1 transcription, 2 speech generations; others wait up to 15 s, then `503 …_BUSY` |
+| Request size | 64 KB JSON, ~3 MB audio → `413 PAYLOAD_TOO_LARGE` (checked while the upload streams in) |
+| Speech audio cache on disk | 200 MB, least recently used files deleted first |
+| Crash screens | Frontend error boundaries (`app/error.tsx`, `app/global-error.tsx`) instead of a blank page |
+
+The limits are kept in memory per process, which is right for a single instance. With several instances behind a load balancer, each instance counts separately.
 
 Check the deployment with `GET /health` on the backend, then open the frontend: `/` is the landing page and `/learn` the app.
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { api, ttsUrl } from "./api";
+import { api, ApiError, ttsUrl } from "./api";
 import { getState, getVoiceCaps, useStore } from "./store";
 
 /* ------------------------------------------------------------------ */
@@ -249,7 +249,7 @@ export function canRecognize(): boolean {
   return engine() !== null;
 }
 
-export type RecognitionError = "unsupported" | "denied" | "no-mic" | "no-speech" | "network" | "failed";
+export type RecognitionError = "unsupported" | "denied" | "no-mic" | "no-speech" | "network" | "busy" | "failed";
 
 export const RECOGNITION_ERRORS: Record<RecognitionError, string> = {
   unsupported: "Speech recognition isn't available here. Type your answer instead.",
@@ -257,6 +257,7 @@ export const RECOGNITION_ERRORS: Record<RecognitionError, string> = {
   "no-mic": "No microphone was found. Connect one, or type your answer instead.",
   "no-speech": "We didn't hear anything. Tap the microphone and try again.",
   network: "The speech recognition service isn't reachable right now. Type your answer instead.",
+  busy: "Speech checking is busy right now. Wait a few seconds and try again, or type your answer.",
   failed: "Speech recognition stopped unexpectedly. Try again.",
 };
 
@@ -340,8 +341,10 @@ export function useSpeechRecognition(lang: string) {
         if (id !== seq.current) return;
         if (!text.trim()) setError("no-speech");
         else setTranscript(text.trim());
-      } catch {
-        if (id === seq.current) setError("network");
+      } catch (e) {
+        // 429 = too many recordings, 503 = server busy: worth retrying in a moment.
+        const busy = e instanceof ApiError && (e.status === 429 || e.status === 503) && e.code !== "STT_UNAVAILABLE";
+        if (id === seq.current) setError(busy ? "busy" : "network");
       } finally {
         if (id === seq.current) setProcessing(false);
       }
